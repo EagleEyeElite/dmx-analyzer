@@ -75,6 +75,20 @@ LaTeX document class]
 % ---------------
 % --- Margins ---
 % ---------------
+\if@twoside
+% Two-sided print layout (THESIS_PRINT=1): left = INNER margin. 20mm binding offset for
+% adhesive binding plus a 1:2 split of the rest, i.e. 36.7mm inner (16.7mm visible after
+% binding) and 33.3mm outer, 140mm text width. Same proportions as the master's thesis.
+\setmarginsrb
+{36.7mm}  % inner margin (16.7mm + 20mm binding offset)
+{ 0.6in}  % top margin
+{33.3mm}  % outer margin
+{ 0.8in}  % bottom margin
+{  20pt}  % head height
+{0.25in}  % head sep
+{   9pt}  % foot height
+{ 0.3in}  % foot sep
+\else
 \setmarginsrb
 { 1.0in}  % left margin
 { 0.6in}  % top margin
@@ -84,6 +98,7 @@ LaTeX document class]
 {0.25in}  % head sep
 {   9pt}  % foot height
 { 0.3in}  % foot sep
+\fi
 
 % ---------------
 \raggedbottom
@@ -100,10 +115,20 @@ LaTeX document class]
 	\fancyfoot[C]{\pageNumberSize\thepage} % except the center
 	\renewcommand{\headrulewidth}{0pt}
 	\renewcommand{\footrulewidth}{0pt}}
-\lhead[\rm\thepage]{\fancyplain{}{\sl{\rightmark}}}
+\lhead[\rm\pageNumberSize\thepage]{\fancyplain{}{\sl{\rightmark}}}
 \rhead[\fancyplain{}{\sl{\leftmark}}]{\rm\pageNumberSize\thepage}
 \chead{}\lfoot{}\rfoot{}\cfoot{}
 \pagestyle{fancy}
+% \thesishead{<text>}: the running head of a chapter or list. One-sided: the text top left,
+% the page number top right (as before). Two-sided print: the page number on the OUTER edge,
+% the text on the inner side, the same on left and right pages.
+\newcommand{\thesishead}[1]{%
+	\if@twoside
+		\fancyhead[LE]{\rm\pageNumberSize\thepage}\fancyhead[RE]{#1}%
+		\fancyhead[LO]{#1}\fancyhead[RO]{\rm\pageNumberSize\thepage}%
+	\else
+		\lhead{#1}%
+	\fi}
 \renewcommand{\chaptermark}[1]{\btypeout{\thechapter\space #1}\markboth{\@chapapp\ \thechapter\ #1}{\@chapapp\ \thechapter\ #1}}
 \renewcommand{\sectionmark}[1]{}
 \renewcommand{\subsectionmark}[1]{}
@@ -165,6 +190,11 @@ LaTeX document class]
 bookmarksopenlevel=0,bookmarksnumbered=true,hypertexnames=false,
 colorlinks,linkcolor={black},citecolor={black},urlcolor={black},
 pdfstartview={FitV},unicode,breaklinks=true]{hyperref}
+% Two-sided print layout: open the PDF as a book, two pages side by side, page 1 alone on
+% the right (German language and hyphenation for print: see the \documentclass block in main.tex).
+\if@twoside
+	\hypersetup{pdfpagelayout=TwoPageRight}
+\fi
 
 \pdfstringdefDisableCommands{
 	\let\\\space
@@ -231,6 +261,14 @@ pdfstartview={FitV},unicode,breaklinks=true]{hyperref}
 {\thesection.}
 {5pt}
 {}
+% Two-sided print layout: the narrower print measure made long chapter and section titles
+% wrap with a hyphen (``Ar-beit''); set them ragged right without hyphenation instead, and let
+% TeX loosen a line (\emergencystretch) before it runs into the margin.
+\if@twoside
+	\titleformat{\chapter}{\bfseries\Huge\raggedright\hyphenpenalty=10000}{\thechapter.}{10pt}{}
+	\titleformat{\section}{\bfseries\LARGE\raggedright\hyphenpenalty=10000}{\thesection.}{5pt}{}
+	\setlength{\emergencystretch}{3em}
+\fi
 
 
 % The default title page, this is not used in this www.latextemplates.com version            

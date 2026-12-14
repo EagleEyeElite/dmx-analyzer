@@ -1,0 +1,15 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="thesis" type="LATEX_RUN_CONFIGURATION" factoryName="LaTeX configuration factory" activateToolWindowBeforeRun="false">
+    <option name="auxilPath" value="$PROJECT_DIR$/thesis" />
+    <option name="latexDistribution" value="TeX Live" />
+    <option name="mainFilePath" value="$PROJECT_DIR$/thesis/main.tex" />
+    <option name="outputPath" value="$PROJECT_DIR$/thesis" />
+    <steps>
+      <latexmkCompile id="3df58394-1ad4-4ae6-b1b5-c8c156ff83df">
+        <option name="latexmkCompileMode" value="pdfLaTeX (PDF)" />
+      </latexmkCompile>
+      <pdfViewer id="a54d9ed4-1554-45e0-a51f-72d25c1af964" />
+    </steps>
+    <method v="2" />
+  </configuration>
+</component>

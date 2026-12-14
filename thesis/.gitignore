@@ -305,3 +305,6 @@ Notes.bib.
 
 
 *.DS_Store
+
+## Two-sided print build (THESIS_PRINT=1)
+main_print.*

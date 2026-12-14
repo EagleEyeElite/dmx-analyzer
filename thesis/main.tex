@@ -27,7 +27,23 @@
 % -----------------------
 
 % default font size, one-sided printing (no margin offsets)
-\documentclass[11pt, oneside]{Thesis}
+% Layout: one-sided by default (the submitted PDF, main.pdf). THESIS_PRINT=1 (see .latexmkrc)
+% defines \PRINTLAYOUT and builds the two-sided version for a bound print (main_print.pdf):
+% chapters open on a right-hand page, binding offset, page numbers on the outer edge, the PDF
+% opens as two-page spreads, German hyphenation and caption words (see below and Thesis.cls).
+\ifdefined\PRINTLAYOUT
+	\PassOptionsToClass{twoside}{Thesis}
+\else
+	\PassOptionsToClass{oneside}{Thesis}
+\fi
+\documentclass[11pt]{Thesis}
+% Print only: German hyphenation patterns and LaTeX's own words in German (Abbildung, Tabelle,
+% Kapitel; the list titles were German already). The narrower print measure needs the German
+% break points, or lines run into the margin. shorthands=off keeps the straight " in the text
+% literal. The one-sided PDF stays as submitted (English patterns and captions).
+\ifdefined\PRINTLAYOUT
+	\usepackage[shorthands=off,ngerman]{babel}
+\fi
 
 \graphicspath{{Pictures/}} % directory of pictures
 
@@ -113,12 +129,12 @@
 \cleardoublepage
 \addtotoc{Abbildungsverzeichnis}
 \listoffigures % Write out the List of Figures
-\lhead{\emph{Abbildungsverzeichnis}}
+\thesishead{\emph{Abbildungsverzeichnis}}
 
 \cleardoublepage
 \addtotoc{Tabellenverzeichnis}
 \listoftables % Write out the List of Tables
-\lhead{\emph{Tabellenverzeichnis}}
+\thesishead{\emph{Tabellenverzeichnis}}
 
 
 % --------------------
@@ -127,7 +143,7 @@
 \cleardoublepage
 \label{Literaturverzeichnis}
 \addtotoc{Literaturverzeichnis}
-\lhead{\emph{Literaturverzeichnis}} % Change the page header to say "Bibliography"
+\thesishead{\emph{Literaturverzeichnis}} % Change the page header to say "Bibliography"
 
 \bibliographystyle{unsrtnat} % Use the "unsrtnat" BibTeX style for formatting the Bibliography
 

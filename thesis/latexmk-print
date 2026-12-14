@@ -1,0 +1,20 @@
+#!/bin/bash
+# latexmk with the two-sided print layout (THESIS_PRINT=1, see .latexmkrc): compiler path of
+# the IntelliJ run config `thesis-print`. Writes main_print.pdf and opens it in Skim (set
+# LATEXMK_NO_VIEWER=1 to skip). CLI equivalent: THESIS_PRINT=1 latexmk main.tex
+set -euo pipefail
+# GUI-launched IDEs don't inherit the shell PATH; add the usual TeX locations.
+export PATH="/Library/TeX/texbin:/usr/local/texlive/2026/bin/universal-darwin:${PATH:-/usr/bin:/bin}"
+cd -- "$(dirname -- "$0")"
+args=()
+for arg in "$@"; do
+    case "$arg" in
+        */*.tex) args+=("$(basename -- "$arg")") ;;
+        *) args+=("$arg") ;;
+    esac
+done
+THESIS_PRINT=1 latexmk ${args[@]+"${args[@]}"}
+displayline="/Applications/Skim.app/Contents/SharedSupport/displayline"
+if [ -z "${LATEXMK_NO_VIEWER:-}" ] && [ -x "$displayline" ] && [ -f main_print.pdf ]; then
+    "$displayline" -r 1 main_print.pdf main.tex || true
+fi

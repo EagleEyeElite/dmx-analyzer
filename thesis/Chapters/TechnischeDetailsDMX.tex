@@ -1,5 +1,5 @@
 \chapter{Technische Details vom DMX Protokoll}
-\lhead{Kapitel 3: \emph{Technische Details vom DMX Protokoll}}
+\thesishead{Kapitel 3: \emph{Technische Details vom DMX Protokoll}}
 
 Ein DMX-Paket besteht aus verschiedenen Segmenten. Jedes Paket beginnt mit dem Halten von zwei Logiksignalen: Ein logisches Aus, gefolgt von einem logischen An. Das Logische An wird als Pause (\emph{Break}) im DMX-Protokoll definiert. Das logische Aus wird als \emph{MAB (Mark After Break)} definiert\cite[S.17]{DMX512-Protocol-Standard}. Das Pausesignal markiert den Anfang des Pakets. Nach dem Pausesignal folgen insgesamt bis zu 513 decodierte Bytes. Das erste Byte bestimmt den \emph{Startcode}. Der \emph{Startcode} beschreibt den Inhalt der nachfolgenden Bytes. Ein Standard DMX Paket fängt mit einem \emph{Startcode} gleich 0 an. Die restlichen Bytes im DMX-Protokoll werden für die bis zu 512 unterstützten Kanäle verwendet\cite[S.14]{DMX512-Protocol-Standard}. Das Pausesignal zusammen mit dem \emph{Startcode} wird als Reset Sequenz bezeichnet\cite[S.17]{DMX512-Protocol-Standard}.
 
