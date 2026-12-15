@@ -76,13 +76,13 @@ LaTeX document class]
 % --- Margins ---
 % ---------------
 \if@twoside
-% Two-sided print layout (THESIS_PRINT=1): left = INNER margin. 20mm binding offset for
-% adhesive binding plus a 1:2 split of the rest, i.e. 36.7mm inner (16.7mm visible after
-% binding) and 33.3mm outer, 140mm text width. Same proportions as the master's thesis.
+% Two-sided print layout (THESIS_PRINT=1): left = INNER margin. 10.5mm binding offset
+% (what the hardcover binding hides in the fold) plus a 1:1 split of the rest, i.e. 40.25mm
+% inner (29.75mm visible after binding) and 29.75mm outer, 140mm text width. Same proportions as the master's thesis.
 \setmarginsrb
-{36.7mm}  % inner margin (16.7mm + 20mm binding offset)
+{40.25mm} % inner margin (29.75mm + 10.5mm binding offset)
 { 0.6in}  % top margin
-{33.3mm}  % outer margin
+{29.75mm} % outer margin
 { 0.8in}  % bottom margin
 {  20pt}  % head height
 {0.25in}  % head sep
