@@ -1,0 +1,23 @@
+% Hardcover front of the bachelor thesis for hot-foil stamping at the print shop: ONE colour
+% (black = foil; silver foil on a black board was chosen), heavy sans type, large, since thin
+% strokes don't take the foil reliably. Logo centred on top, thesis type exactly one title
+% line above the two-line title (title block at the optical centre), name at the bottom;
+% 32mm from the page edge to the logo and to the name. Build: ./build.sh
+\documentclass{article}
+\usepackage[a4paper, margin=0mm]{geometry}
+\usepackage{fontspec, graphicx, tikz}
+\setmainfont{Avenir Next Bold}
+\pagestyle{empty}
+\begin{document}
+\begin{tikzpicture}[remember picture, overlay, every node/.style={inner sep=0pt, text=black}]
+  \coordinate (top) at (current page.north);
+  \node[anchor=north] at ([yshift=-31.5mm]top) {\includegraphics[height=42mm]{tu-logo-black}};
+  % thesis type and title as ONE paragraph with one leading (35pt), so the type sits exactly
+  % one title line above the title. A \parbox, not TikZ's text width/align: those fix the
+  % word space to .3333em of the NODE's font (10pt), which squeezes a 27pt title.
+  \node[anchor=north] at ([yshift=-120mm]top) {\parbox{200mm}{\centering
+    \fontsize{19}{35}\selectfont Bachelorarbeit\\
+    \fontsize{27}{35}\selectfont Veranschaulichung digitaler\\Steuerprotokolle in der Lichttechnik\par}};
+  \node[anchor=base, font=\fontsize{19}{19}\selectfont] at ([yshift=-265mm]top) {Conrad Yosemite Klaus};
+\end{tikzpicture}
+\end{document}
