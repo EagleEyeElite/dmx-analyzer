@@ -11,11 +11,13 @@ for run in 1 2; do
   lualatex -interaction=nonstopmode -jobname=Cover_Bachelorarbeit cover.tex >/dev/null 2>&1 || exit 1
 done
 rm -f Cover_Bachelorarbeit.aux Cover_Bachelorarbeit.log
+# -strip/exclude-chunk: no timestamps in the PNG, so it only changes when the cover does
 if command -v pdftoppm >/dev/null && command -v magick >/dev/null; then
   tmp=$(mktemp -d)
   pdftoppm -r 60 -png -singlefile Cover_Bachelorarbeit.pdf "$tmp/c"
   magick "$tmp/c.png" -colorspace gray -negate \( -size 1x2 gradient:"#1c1c1c-#c4c7ca" \) -clut \
-    -bordercolor white -border 12 +repage Cover_Vorschau.png
+    -bordercolor white -border 12 +repage \
+    -strip -define png:exclude-chunk=date,time Cover_Vorschau.png
   rm -rf "$tmp"
 else
   echo "pdftoppm/magick not found: Cover_Vorschau.png not updated" >&2
