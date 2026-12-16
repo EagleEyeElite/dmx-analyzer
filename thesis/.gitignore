@@ -308,6 +308,3 @@ Notes.bib.
 
 ## Two-sided print build (THESIS_PRINT=1)
 main_print.*
-
-## Hardcover cover (print-cover/build.sh)
-print-cover/Cover_*.pdf

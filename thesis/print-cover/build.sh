@@ -4,6 +4,8 @@
 # TeX installation with LuaLaTeX and, for the preview, poppler + ImageMagick (Homebrew).
 export PATH="/Library/TeX/texbin:/usr/local/texlive/2026/bin/universal-darwin:/opt/homebrew/bin:${PATH:-/usr/bin:/bin}"
 cd "$(dirname -- "$0")" || exit 1
+# fixed creation date (the day the cover was made), so a rebuild is byte-identical
+export SOURCE_DATE_EPOCH=1797336000 FORCE_SOURCE_DATE=1
 # twice: the overlay's page anchors are only known from the second run on
 for run in 1 2; do
   lualatex -interaction=nonstopmode -jobname=Cover_Bachelorarbeit cover.tex >/dev/null 2>&1 || exit 1
